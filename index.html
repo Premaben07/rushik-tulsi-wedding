@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Welcome to Rushik &amp; Tulsi's Wedding · AI Face Finder</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" id="brandHomeBtn">
+        <span class="brand-monogram" aria-hidden="true">R&amp;T</span>
+        <div class="brand-text">
+          <span class="brand-title" id="eventTitle">Rushik &amp; Tulsi's Wedding</span>
+          <span class="brand-sub" id="topStatsText">Loading gallery…</span>
+        </div>
+      </a>
+      <nav class="top-tabs" aria-label="Gallery pages">
+        <button class="top-tab active" id="navHomeTab" type="button">Scan Face</button>
+        <button class="top-tab" id="navGalleryTab" type="button">All Photos</button>
+      </nav>
+      <div class="topbar-actions">
+        <button class="pill-btn pill-gold" id="openShareBtn" title="Share link & QR code">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M14 20h.01"/><path d="M17 17h4v4h-4z"/></svg>
+          <span class="btn-label">Share &amp; QR</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div id="homeView" class="home-view">
+      <section class="welcome-tile">
+        <div class="hero-ornament" aria-hidden="true">✦ ❧ ✦</div>
+        <h1 class="welcome-title">Welcome to<br/><em>Rushik &amp; Tulsi's Wedding</em></h1>
+        <div class="couple-frame">
+          <img src="./couple.jpg" alt="Rushik and Tulsi" class="couple-photo" />
+        </div>
+        <p class="welcome-sub">
+          Scan your face to instantly find all your photos from Day 1, Day 2 &amp; Day 3 and download them together in one tap.
+        </p>
+        <div class="welcome-cta">
+          <button class="btn-primary btn-lg btn-scan" id="heroSelfieBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Scan My Face (Take Selfie)
+          </button>
+        </div>
+      </section>
+
+      <button type="button" class="second-tile" id="heroBrowseBtn">
+        <div class="second-tile-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg>
+        </div>
+        <div class="second-tile-text">
+          <strong>View Entire Wedding Gallery</strong>
+          <span id="secondTileCount">Browse all Day 1, Day 2 &amp; Day 3 photos · Candid &amp; Regular</span>
+        </div>
+        <span class="second-tile-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <div id="galleryView" class="gallery-view hidden">
+      <div class="gallery-subbar">
+        <button type="button" class="btn-outline btn-sm" id="backHomeBtn">← Back to Home</button>
+        <button type="button" class="btn-primary btn-sm" id="galleryScanBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Scan My Face
+        </button>
+      </div>
+
+    <section class="match-banner hidden" id="matchBanner">
+      <div class="match-banner-inner">
+        <div class="match-identity">
+          <img id="matchAvatar" class="match-avatar" alt="Your selfie face" />
+          <div>
+            <div class="match-heading"><span id="matchCountText">Found 0 photos of you</span></div>
+            <div class="match-sub" id="matchSubText">Organized by Day 1, Day 2 &amp; Day 3</div>
+          </div>
+        </div>
+
+        <div class="face-picker hidden" id="facePicker">
+          <span class="face-picker-label">Pick your face:</span>
+          <div class="face-picker-list" id="facePickerList"></div>
+        </div>
+
+        <div class="match-controls">
+          <div class="sensitivity-group" role="group" aria-label="Match accuracy">
+            <button class="seg-btn" data-thresh="0.50">Strict</button>
+            <button class="seg-btn active" data-thresh="0.40">Balanced</button>
+            <button class="seg-btn" data-thresh="0.33">More Photos</button>
+          </div>
+          <div class="match-actions">
+            <button class="btn-gold btn-sm" id="matchDownloadAllBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download All (.zip)
+            </button>
+            <button class="btn-ghost btn-sm" id="clearMatchBtn">Clear Search</button>
+          </div>
+        </div>
+
+        <div class="match-day-tabs" id="matchDayTabs" role="tablist"></div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallerySection">
+      <div class="gallery-toolbar" id="browseToolbar">
+        <div class="album-pills" id="albumPills" role="tablist"></div>
+        <div class="toolbar-right">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="filenameSearch" placeholder="Search photo name…" autocomplete="off" />
+          </div>
+          <button class="btn-outline btn-sm" id="toggleSelectModeBtn">Select</button>
+        </div>
+      </div>
+
+      <div class="gallery-meta-row">
+        <span id="galleryCountInfo">Loading wedding photos…</span>
+        <div class="meta-quick-actions">
+          <button class="link-btn hidden" id="selectVisibleBtn">Select All Shown</button>
+          <button class="link-btn" id="openSelfieFromBarBtn">Find My Photos</button>
+        </div>
+      </div>
+
+      <div class="photo-grid" id="photoGrid"></div>
+      <div class="grouped-days hidden" id="groupedDaysContainer"></div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">📷</div>
+        <h3 id="emptyTitle">No photos found</h3>
+        <p id="emptyMessage">Try switching match sensitivity to "More Photos" or browse all albums.</p>
+        <button class="btn-primary btn-sm" id="emptyResetBtn">Show All Photos</button>
+      </div>
+
+      <div class="load-more-wrap hidden" id="loadMoreWrap">
+        <button class="btn-secondary" id="loadMoreBtn">Load More Photos</button>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Rushik &amp; Tulsi's Wedding · Photos &amp; AI Face Finder</p>
+  </footer>
+
+  <div class="floating-bar hidden" id="floatingBar">
+    <div class="floating-bar-inner">
+      <div class="floating-info">
+        <strong id="floatingCount">0 selected</strong>
+        <button class="link-btn-light" id="floatingSelectAllBtn">Select All</button>
+        <button class="link-btn-light" id="floatingClearBtn">Clear</button>
+      </div>
+      <div class="floating-actions">
+        <button class="btn-gold" id="floatingDownloadBtn">Download Together (.zip)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selfie Modal -->
+  <div class="modal-backdrop hidden" id="selfieModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-selfie">
+      <div class="modal-header">
+        <div>
+          <h2>Find Your Wedding Photos</h2>
+          <p class="modal-sub">Take a quick selfie and our AI will find every photo you appear in.</p>
+        </div>
+        <button class="icon-close" id="closeSelfieModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="camera-stage hidden" id="cameraStage">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <div class="face-guide" aria-hidden="true"></div>
+          <div class="camera-controls">
+            <button class="btn-ghost-light" id="stopCameraBtn">Cancel</button>
+            <button class="shutter-btn" id="captureSelfieBtn" aria-label="Take selfie"><span class="shutter-inner"></span></button>
+            <button class="btn-ghost-light" id="switchCameraBtn">Flip</button>
+          </div>
+        </div>
+
+        <div class="selfie-choices" id="selfieChoices">
+          <button class="choice-card choice-primary" id="startLiveCameraBtn">
+            <span class="choice-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+            <strong>Open Live Camera</strong>
+            <span>Take a selfie right here</span>
+          </button>
+          <label class="choice-card" for="nativeCameraInput">
+            <span class="choice-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="11" r="3"/><path d="M9 17h6"/></svg></span>
+            <strong>Phone Camera</strong>
+            <span>Use your phone's camera app</span>
+            <input type="file" id="nativeCameraInput" accept="image/*" capture="user" hidden />
+          </label>
+          <label class="choice-card" for="uploadSelfieInput">
+            <span class="choice-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+            <strong>Upload a Photo</strong>
+            <span>Pick a clear photo of your face</span>
+            <input type="file" id="uploadSelfieInput" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <div class="scanning-state hidden" id="scanningState">
+          <div class="spinner"></div>
+          <p><strong>Searching all wedding photos…</strong></p>
+          <span id="scanningSub">First search can take ~10–20s if the AI service is waking up.</span>
+        </div>
+
+        <div class="alert-error hidden" id="selfieError"></div>
+
+        <div class="selfie-tips">
+          <strong>Tips for the best match:</strong>
+          <ul>
+            <li>Face the camera in good light without sunglasses</li>
+            <li>You can upload a group photo — you'll pick which face is yours!</li>
+            <li>Your selfie is never saved permanently</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZIP Progress Modal -->
+  <div class="modal-backdrop hidden" id="zipProgressModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2>Preparing Your ZIP</h2>
+          <p class="modal-sub" id="zipProgressText">Downloading photos…</p>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="progress-track">
+          <div class="progress-fill" id="zipProgressFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-meta" id="zipProgressMeta" style="margin-top:10px">Keep this tab open until download finishes.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share & QR Modal -->
+  <div class="modal-backdrop hidden" id="shareModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2>Share With Guests</h2>
+          <p class="modal-sub">Scan this QR code from any phone anywhere in the world</p>
+        </div>
+        <button class="icon-close" id="closeShareModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body share-body">
+        <div class="qr-frame"><img id="shareQrImg" alt="QR Code" /></div>
+        <div class="share-url-row">
+          <input type="text" id="shareUrlInput" readonly />
+          <button class="btn-primary btn-sm" id="copyShareUrlBtn">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-top">
+      <div class="lightbox-info">
+        <strong id="lbFilename">IMG_0001.JPG</strong>
+        <span id="lbMeta">Day 1 · Candid</span>
+      </div>
+      <div class="lightbox-actions">
+        <button class="lb-btn" id="lbSelectBtn">Select</button>
+        <a class="lb-btn lb-btn-gold" id="lbDownloadOrig" download>Download</a>
+        <button class="lb-close" id="lbCloseBtn" aria-label="Close">×</button>
+      </div>
+    </div>
+    <button class="lb-nav lb-prev" id="lbPrevBtn" aria-label="Previous">‹</button>
+    <div class="lightbox-stage" id="lbStage">
+      <img id="lbImage" alt="Wedding photo" />
+    </div>
+    <button class="lb-nav lb-next" id="lbNextBtn" aria-label="Next">›</button>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
